@@ -99,6 +99,7 @@ class Metalog:
         n = len(data)
         ##Ensure np.array datatype
         if n < self.k_terms:
+            raise ValueError(f"Number of data points (n = {n}) is less than number of parameters to be estimated (k={self.k_terms}).")
         if not isinstance(data, np.ndarray):
             if isinstance(data, pd.Series):
                 data = data.to_numpy()
