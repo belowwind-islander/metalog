@@ -37,21 +37,32 @@ class Metalog:
         #     return f"Metalog(k_terms={self.k_terms}, bounds={self.bounds}, coefficients={self.coefficients})"
         return f"Metalog(k_terms={self.k_terms}, bounds={self.bounds}, fitted={self._is_fitted})"
     
-    def _check_is_fitted():
+    def _check_is_fitted(self):
         if not self._is_fitted:
             raise ValueError("Metalog object has not been fitted. Call fit() or load_params() first.")
+    
+    def _create_basis_matrix(self, yy):
+        YY = np.zeros((len(yy), self.k_terms))
+        YY[:, 0] = 1
         
-    def _g2(yy):
-        return np.log(yy/(1-yy))
-    
-    def _g3(yy):
-        return (yy - 0.5)*np.log(yy/(1-yy))
-    
-    def _g4(yy):
-        return yy-0.5
-    
-    def _g_odd(yy, kk):
-        return (yy - 0.5) ** ((kk-1)/2)
+        log_odds = np.log(yy/(1-yy))
+        YY[:, 1] = log_odds
+        
+        if self.k_terms >= 3:
+            yy_center = yy - 0.5
+            YY[:, 2] = yy_center * log_odds
+            
+        if self.k_terms >= 4:
+            YY[:, 3] = yy_center
+            
+        if self.k_terms >= 5:
+            for kk in range(5, self.k_terms + 1):
+                if kk % 2 == 1:  # Odd
+                    YY[:, kk-1] = yy_center ** ((kk - 1)/2)
+                else:  # Even
+                    YY[:, kk-1] = (yy_center ** (kk/2 - 1)) * log_odds
+        
+        return YY
     
     def _g_even(yy, kk):
         return np.log(yy/(1-yy)) * ((yy - 0.5) ** (kk/2 - 1))
