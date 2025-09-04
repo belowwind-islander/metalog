@@ -1,3 +1,5 @@
+import pandas as pd
+import numpy as np
 import warnings
 
 class Metalog:
@@ -39,3 +41,18 @@ class Metalog:
         if not self._is_fitted:
             raise ValueError("Metalog object has not been fitted. Call fit() or load_params() first.")
         
+    def _g2(yy):
+        return np.log(yy/(1-yy))
+    
+    def _g3(yy):
+        return (yy - 0.5)*np.log(yy/(1-yy))
+    
+    def _g4(yy):
+        return yy-0.5
+    
+    def _g_odd(yy, kk):
+        return (yy - 0.5) ** ((kk-1)/2)
+    
+    def _g_even(yy, kk):
+        return np.log(yy/(1-yy)) * ((yy - 0.5) ** (kk/2 - 1))
+                
