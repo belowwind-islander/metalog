@@ -3,17 +3,17 @@ import numpy as np
 import warnings
 
 class Metalog:
-    def __init__(self, n_terms, bounds=None):
-        #Validate n_terms 
-        if not isinstance(n_terms, int):
-            raise TypeError(f"n_terms must be an integer, got {type(n_terms)}.")
+    def __init__(self, k_terms, bounds=None):
+        #Validate k_terms 
+        if not isinstance(k_terms, int):
+            raise TypeError(f"k_terms must be an integer, got {type(k_terms)}.")
         
-        if n_terms < 2:
-            raise ValueError(f"n_terms must be at least 2, got {n_terms}.")
+        if k_terms < 2:
+            raise ValueError(f"k_terms must be at least 2, got {k_terms}.")
         
-        if n_terms > 16: 
+        if k_terms > 16: 
             warnings.warn(
-                f"Warning: Large number of terms (n_terms={n_terms}) can lead to numerical instability during fitting.",
+                f"Warning: Large number of terms (k_terms={k_terms}) can lead to numerical instability during fitting.",
                 UserWarning
                 )
         
@@ -26,7 +26,7 @@ class Metalog:
             #Make bounds a tuple for immutability
             bounds = tuple(bounds)
             
-        self.n_terms = n_terms
+        self.k_terms = k_terms
         self.bounds = bounds
         self.coefficients = None
         self._is_fitted = False
@@ -34,8 +34,8 @@ class Metalog:
         
     def __repr__(self):
         # if self._is_fitted:
-        #     return f"Metalog(n_terms={self.n_terms}, bounds={self.bounds}, coefficients={self.coefficients})"
-        return f"Metalog(n_terms={self.n_terms}, bounds={self.bounds}, fitted={self._is_fitted})"
+        #     return f"Metalog(k_terms={self.k_terms}, bounds={self.bounds}, coefficients={self.coefficients})"
+        return f"Metalog(k_terms={self.k_terms}, bounds={self.bounds}, fitted={self._is_fitted})"
     
     def _check_is_fitted():
         if not self._is_fitted:
